@@ -92,7 +92,7 @@
 <body class="marketing-canvas min-h-screen flex flex-col">
 
   <header class="site-header sticky top-0 z-30 bg-card border-b border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1 flex items-center justify-between gap-4">
       <a href="#top" class="brand-logo-wrap focus:outline-none" aria-label="العودة إلى أعلى صفحة Prezfect">
         <img id="top-brand-logo" src="Assets/prezfect-logo.png" alt="شعار Prezfect" class="brand-logo-img" />
         <span id="top-brand-logo-fallback" dir="ltr" class="hidden items-center px-3 py-1 rounded-xl bg-soft border border-line font-display font-bold text-lg sm:text-xl tracking-tight">
@@ -118,45 +118,46 @@
 
   <main id="top" class="flex-1">
     <section id="about-prezfect" class="hero-sec bg-card border-b border-line">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 lg:pt-8 lg:pb-5 text-center space-y-4">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 lg:pt-3 lg:pb-5 text-center space-y-2.5">
         <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-tintA border border-tintAb/90 text-amberFlame text-[13px] sm:text-sm font-bold">
           <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
           <span>عروض تقديمية احترافية • تصميمات عصرية ومتنوعة</span>
         </div>
 
-        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-navyDeep leading-[1.3]">
+        <h1 class="my-3 sm:!my-4 font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-navyDeep leading-[1.3]">
           اصنع عروضًا تقديمية أكثر انسيابية مع
           <span dir="ltr" class="inline-block font-extrabold"><span class="text-navyDeep">Prez</span><span class="text-amberFlame">fect</span></span>
         </h1>
 
-        <div class="bg-card border-r-4 border-r-amberFlame border border-line shadow-sm rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-2xl mx-auto text-center">
-          <p class="text-sm sm:text-base text-body leading-[1.8] font-normal">
+      <div class="bg-card border-r-4 border-r-amberFlame border border-line shadow-sm rounded-xl px-3.5 py-2 sm:px-4 sm:py-2 max-w-2xl mx-auto text-center">
+          <p class="text-[15px] sm:text-[18px] text-body leading-snug font-normal">
             <strong dir="ltr" class="font-display font-bold"><span class="text-navyDeep">Prez</span><span class="text-amberFlame">fect</span></strong>
-           عبارة عن بيئة عرض رقمية مصممة لإدارة العروض التقديمية بأسلوب احترافي متقدم
+            عبارة عن بيئة عرض رقمية مصممة لإدارة العروض التقديمية بأسلوب احترافي متقدم
           </p>
         </div>
 
-        <div class="flex flex-nowrap items-stretch justify-center gap-2 sm:gap-3 pt-1 w-full">
-          <a href="#templates-catalog" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 sm:gap-2.5 px-2.5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-gradient-to-l from-amberFlame to-amberWarm text-white font-display font-semibold text-[12.5px] sm:text-base shadow-md shadow-amberFlame/25 hover:brightness-105 transition">
+        <div class="flex flex-nowrap items-stretch justify-center gap-1.5 sm:gap-2 pt-0 w-full">
+          <a href="#templates-catalog" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-gradient-to-l from-amberFlame to-amberWarm text-white font-display font-semibold text-[12.5px] sm:text-[14.5px] shadow-sm shadow-amberFlame/25 hover:brightness-105 transition">
             <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
             <span>استكشف القوالب الآن</span>
           </a>
-          <a href="#features-prezfect" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 sm:gap-2.5 px-2.5 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-card border border-line2 text-navyDeep font-display font-semibold text-[12.5px] sm:text-base hover:border-royalBlue hover:text-royalBlue transition">
+          <a href="#features-prezfect" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-card border border-line2 text-navyDeep font-display font-semibold text-[12.5px] sm:text-[14.5px] hover:border-royalBlue hover:text-royalBlue transition">
             <i class="fa-solid fa-bolt text-amberFlame" aria-hidden="true"></i>
             <span>استعراض المميزات</span>
           </a>
         </div>
-        <div class="flex justify-center pt-1">
-          <div id="visit-counter" class="relative inline-flex flex-nowrap items-center whitespace-nowrap max-w-full gap-1.5 sm:gap-3 ps-1.5 pe-2.5 sm:pe-4 py-2 sm:py-1.5 rounded-full border border-amberFlame/40 bg-gradient-to-l from-tintA to-card shadow-md shadow-amberFlame/15 ring-1 ring-white/60" title="إجمالي عدد زيارات المنصة — يتحدث لحظيًا">
-            <span class="shrink-0 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-amberFlame to-amberWarm text-white flex items-center justify-center shadow-sm shadow-amberFlame/40">
-              <i class="fa-solid fa-eye text-[12px] sm:text-base" aria-hidden="true"></i>
+
+        <div class="flex justify-center pt-0.5">
+          <div id="visit-counter" class="relative inline-flex flex-nowrap items-center whitespace-nowrap max-w-full gap-1.5 sm:gap-2 ps-1.5 pe-2.5 sm:pe-3 py-1 rounded-full border border-amberFlame/40 bg-gradient-to-l from-tintA to-card shadow-sm shadow-amberFlame/15 ring-1 ring-white/60" title="إجمالي عدد زيارات المنصة — يتحدث لحظيًا">
+            <span class="shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amberFlame to-amberWarm text-white flex items-center justify-center shadow-2xs shadow-amberFlame/40">
+              <i class="fa-solid fa-eye text-[11px] sm:text-xs" aria-hidden="true"></i>
             </span>
-            <span class="text-[11.5px] sm:text-base font-bold text-body">عدد زيارات المنصة</span>
-            <span id="visit-count" dir="ltr" class="font-display font-extrabold text-[15px] sm:text-xl text-amberFlame leading-none tabular-nums px-2 sm:px-3 py-1 rounded-full bg-card border border-tintAb/80 shadow-2xs">…</span>
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10.5px] sm:text-[12px] font-bold" title="يتحدث مباشرة">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span class="text-[12.5px] sm:text-[14.5px] font-bold text-body">عدد زيارات المنصة</span>
+            <span id="visit-count" dir="ltr" class="font-display font-extrabold text-[13.5px] sm:text-base text-amberFlame leading-none tabular-nums px-2 py-0.5 rounded-full bg-card border border-tintAb/80">…</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12.5px] sm:text-[14.5px] font-bold" title="يتحدث مباشرة">
+              <span class="relative flex h-1.5 w-1.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
               </span>
               <span>مباشر</span>
             </span>
@@ -306,8 +307,8 @@
     </section>
   </main>
 
-  <footer class="border-t border-line bg-card py-3 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-3 text-[13px] text-faint">
+  <footer class="border-t border-line bg-card py-1 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-0 sm:gap-3 text-[13px] text-faint">
       <div>
         <span class="inline-flex items-center gap-2">
           <img src="Assets/prezfect-logo.png" alt="شعار Prezfect" style="height:22px;width:auto;max-width:110px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
@@ -315,7 +316,7 @@
           <span>منصة العروض التقديمية الاحترافية</span>
         </span>
       </div>
-      <div class="text-faint">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
+       <div class="text-faint -mt-2 sm:mt-0">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
     </div>
   </footer>
 
