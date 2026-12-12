@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+
+<!-- إصدار Index-03  -->
+
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -70,6 +73,20 @@
       .modal-details.modal-details{ font-size:16px !important; }
     }
     .theme-toggle:focus-visible{ outline:2px solid rgb(var(--c-accent)); outline-offset:2px; }
+    /* المفضلة */
+    .fav-btn{ flex-shrink:0; width:34px; height:34px; margin-block:-6px; display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; color:#94a3b8; font-size:20px; line-height:1; background:transparent; border:0; cursor:pointer; transition:color .2s ease, transform .2s ease, background-color .2s ease; }
+    .fav-btn:hover{ color:#ef4444; background:rgba(239,68,68,.10); }
+    .fav-btn:focus-visible{ outline:2px solid #ef4444; outline-offset:2px; }
+    .fav-btn.is-fav{ color:#ef4444; }
+    .fav-btn.is-fav i{ animation:favPop .28s ease; }
+    @keyframes favPop{ 0%{transform:scale(.6)} 60%{transform:scale(1.25)} 100%{transform:scale(1)} }
+    .filter-pill.fav-pill i{ color:#ef4444; font-size:12px; }
+    .filter-pill.fav-pill:not(.active){ background:rgba(239,68,68,.08) !important; border-color:rgba(239,68,68,.45) !important; }
+    .filter-pill.fav-pill:not(.active):hover{ border-color:#ef4444 !important; color:#ef4444 !important; }
+    .filter-pill.fav-pill.active{ background:#ef4444 !important; border-color:#ef4444 !important; color:#fff !important; }
+    .filter-pill.fav-pill.active i{ color:#fff; }
+    .fav-count{ font-size:11px; min-width:16px; padding:0 4px; border-radius:9999px; background:rgba(239,68,68,.16); line-height:16px; text-align:center; }
+    .filter-pill.fav-pill.active .fav-count{ background:rgba(255,255,255,.28); }
   </style>
 </head>
 <body class="marketing-canvas min-h-screen flex flex-col">
@@ -256,6 +273,7 @@
         <button type="button" data-category="تراثي وكلاسيكي" class="filter-pill px-2 py-0.5 rounded-xl text-[13px] sm:text-sm font-display font-semibold bg-card text-body border border-line hover:border-amberFlame hover:text-amberFlame transition">تراثي وكلاسيكي</button>
         <button type="button" data-category="تقني ومستقبلي" class="filter-pill px-2 py-0.5 rounded-xl text-[13px] sm:text-sm font-display font-semibold bg-card text-body border border-line hover:border-amberFlame hover:text-amberFlame transition">تقني ومستقبلي</button>
         <button type="button" data-category="رسمي وعصري" class="filter-pill px-2 py-0.5 rounded-xl text-[13px] sm:text-sm font-display font-semibold bg-card text-body border border-line hover:border-amberFlame hover:text-amberFlame transition">رسمي وعصري</button>
+        <button type="button" data-category="المفضلة" class="filter-pill fav-pill inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-[13px] sm:text-sm font-display font-semibold bg-card text-body border border-line hover:border-amberFlame hover:text-amberFlame transition"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>المفضلة</span><span id="fav-count" class="fav-count">0</span></button>
       </div>
 
       <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
@@ -278,15 +296,33 @@
       </div>
 
       <div id="empty-state" class="hidden clean-card rounded-2xl p-10 text-center mt-4">
-        <div class="w-12 h-12 rounded-2xl bg-tintA text-amberFlame flex items-center justify-center mx-auto mb-3">
-          <i class="fa-solid fa-folder-open text-xl" aria-hidden="true"></i>
+        <div class="w-12 h-12 rounded-2xl bg-tintA flex items-center justify-center mx-auto mb-3">
+          <i id="empty-state-icon" class="fa-solid fa-heart text-xl" style="color:#ef4444" aria-hidden="true"></i>
         </div>
-        <h3 class="font-display font-bold text-lg text-navyDeep mb-1">لا توجد قوالب مطابقة لبحثك</h3>
-        <p class="text-sm text-muted mb-4">جرّب البحث برقم آخر أو بلون مختلف أو اختر تصنيفًا «الكل».</p>
-        <button type="button" id="reset-filters-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand2 transition">
-          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
-          <span>إعادة ضبط البحث والتصنيف</span>
-        </button>
+        <h3 id="empty-state-title" class="font-display font-bold text-lg text-navyDeep mb-1">لا توجد قوالب مفضلة لديك الآن</h3>
+        <p id="empty-state-hint" class="text-sm text-muted mb-1">اضغط على <i class="fa-solid fa-heart" style="color:#ef4444" aria-hidden="true"></i> في أي قالب وسيتم الحفظ      <div id="empty-state" class="hidden clean-card rounded-2xl p-10 text-center mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-tintA flex items-center justify-center mx-auto mb-3">
+          <i id="empty-state-icon" class="fa-solid fa-heart text-xl" style="color:#ef4444" aria-hidden="true"></i>
+        </div>
+        <h3 id="empty-state-title" class="font-display font-bold text-lg text-navyDeep mb-1">لا توجد قوالب مفضلة لديك الآن</h3>
+        <p id="empty-state-hint" class="text-sm text-muted mb-1">اضغط على زر "ضع رمز القلب" في القوالب وسيتم حفظها هنا</p>
+        <p id="empty-state-note" class="text-[13px] text-faint" style="opacity:.8">أحيانًا يتم حفظ المفضلات في الجلسة الحالية فقط</p>
+      </div>      <div id="empty-state" class="hidden clean-card rounded-2xl p-10 text-center mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-tintA flex items-center justify-center mx-auto mb-3">
+          <i id="empty-state-icon" class="fa-solid fa-heart text-xl" style="color:#ef4444" aria-hidden="true"></i>
+        </div>
+        <h3 id="empty-state-title" class="font-display font-bold text-lg text-navyDeep mb-1">لا توجد قوالب مفضلة لديك الآن</h3>
+        <p id="empty-state-hint" class="text-sm text-muted mb-1">اضغط على زر "ضع رمز القلب" في القوالب وسيتم حفظها هنا</p>
+        <p id="empty-state-note" class="text-[13px] text-faint" style="opacity:.8">أحيانًا يتم حفظ المفضلات في الجلسة الحالية فقط</p>
+      </div>      <div id="empty-state" class="hidden clean-card rounded-2xl p-10 text-center mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-tintA flex items-center justify-center mx-auto mb-3">
+          <i id="empty-state-icon" class="fa-solid fa-heart text-xl" style="color:#ef4444" aria-hidden="true"></i>
+        </div>
+        <h3 id="empty-state-title" class="font-display font-bold text-lg text-navyDeep mb-1">لا توجد قوالب مفضلة لديك الآن</h3>
+        <p id="empty-state-hint" class="text-sm text-muted mb-1">اضغط على زر "ضع رمز القلب" في القوالب وسيتم حفظها هنا</p>
+        <p id="empty-state-note" class="text-[13px] text-faint" style="opacity:.8">أحيانًا يتم حفظ المفضلات في الجلسة الحالية فقط</p>
+      </div> هنا</p>
+        <p id="empty-state-note" class="text-[13px] text-faint" style="opacity:.8">أحيانًا يتم حفظ المفضلات في الجلسة الحالية فقط</p>
       </div>
     </section>
   </main>
@@ -294,8 +330,11 @@
   <footer class="border-t border-line bg-card py-3 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-3 text-[13px] text-faint">
       <div>
-        <span dir="ltr" class="font-display font-bold"><span class="text-navyDeep">Prez</span><span class="text-amberFlame">fect</span></span>
-        — منصة العروض التقديمية الاحترافية
+        <span class="inline-flex items-center gap-2">
+          <img src="Assets/prezfect-logo.png" alt="شعار Prezfect" style="height:22px;width:auto;max-width:110px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
+          <span dir="ltr" class="font-display font-bold" style="display:none"><span class="text-navyDeep">Prez</span><span class="text-amberFlame">fect</span></span>
+          <span>منصة العروض التقديمية الاحترافية</span>
+        </span>
       </div>
       <div class="text-faint">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
     </div>
@@ -714,6 +753,23 @@
     let activeModalTemplate = null;
     let activeModalSlideIndex = 0;
 
+    /* المفضلة: تُحفظ في المتصفح (localStorage)، وإن تعذّر ذلك تبقى طوال الجلسة الحالية */
+    const FAV_CATEGORY = 'المفضلة';
+    const FAV_STORAGE_KEY = 'prezfect-favorites';
+    const favorites = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach((c) => favorites.add(c));
+    } catch (e) {}
+    function saveFavorites() {
+      try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites))); } catch (e) {}
+    }
+    function updateFavCount() {
+      const el = document.getElementById('fav-count');
+      if (el) el.textContent = String(TEMPLATES_DATA.filter((t) => favorites.has(t.code)).length);
+    }
+    updateFavCount();
+
     function getTemplateImagePaths(template) {
       const paths = [];
       for (let i = 1; i <= template.imagesCount; i += 1) paths.push(`Assets/${template.num}-(${i}).jpg`);
@@ -793,7 +849,27 @@
 
       const infoSection = document.createElement('div');
       infoSection.className = 'p-3.5 pb-2.5 space-y-2 flex-1';
-      infoSection.innerHTML = `<h3 dir="ltr" class="font-display font-bold text-sm sm:text-[15px] text-navyDeep group-hover:text-amberFlame transition truncate text-right">${template.code}</h3><div class="text-left"><span class="inline-block px-2.5 py-0.5 rounded-md bg-soft text-body text-[13px] font-semibold">${template.category}</span></div>`;
+      infoSection.innerHTML = `<h3 dir="ltr" class="flex items-center justify-between gap-2 font-display font-bold text-sm sm:text-[15px] text-navyDeep group-hover:text-amberFlame transition"><button type="button" class="fav-btn" aria-pressed="false" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة"><i class="fa-regular fa-heart" aria-hidden="true"></i></button><span class="min-w-0 flex-1 truncate text-right">${template.code}</span></h3><div class="text-left"><span class="inline-block px-2.5 py-0.5 rounded-md bg-soft text-body text-[13px] font-semibold">${template.category}</span></div>`;
+      const favBtn = infoSection.querySelector('.fav-btn');
+      const paintFav = () => {
+        const on = favorites.has(template.code);
+        favBtn.classList.toggle('is-fav', on);
+        favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const label = on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+        favBtn.setAttribute('aria-label', label);
+        favBtn.title = label;
+        const ic = favBtn.querySelector('i');
+        ic.className = on ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      };
+      paintFav();
+      favBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (favorites.has(template.code)) favorites.delete(template.code); else favorites.add(template.code);
+        saveFavorites();
+        updateFavCount();
+        if (activeCategory === FAV_CATEGORY) renderTemplates(); else paintFav();
+      });
+      favBtn.addEventListener('keydown', (e) => e.stopPropagation());
 
       clickablePreviewArea.appendChild(previewBox);
       clickablePreviewArea.appendChild(infoSection);
@@ -866,7 +942,7 @@
       hoverTimers.clear();
       const q = searchQuery.trim().toLowerCase();
       const filtered = TEMPLATES_DATA.filter((item) => {
-        const matchesCat = activeCategory === 'الكل' || item.category === activeCategory;
+        const matchesCat = activeCategory === 'الكل' || (activeCategory === FAV_CATEGORY ? favorites.has(item.code) : item.category === activeCategory);
         const blob = [item.code, item.num, item.category, item.colors || '', item.summary || ''].join(' ').toLowerCase();
         return matchesCat && (!q || blob.includes(q));
       });
@@ -874,6 +950,15 @@
       pagedList = filtered; pagedCount = 0; if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
       visibleCountEl.textContent = String(filtered.length);
       if (filtered.length === 0) {
+        const isFavView = activeCategory === FAV_CATEGORY;
+        const eIcon = document.getElementById('empty-state-icon');
+        const eTitle = document.getElementById('empty-state-title');
+        const eHint = document.getElementById('empty-state-hint');
+        const eNote = document.getElementById('empty-state-note');
+        if (eIcon) { eIcon.className = isFavView ? 'fa-solid fa-heart text-xl' : 'fa-solid fa-folder-open text-xl text-amberFlame'; eIcon.style.color = isFavView ? '#ef4444' : ''; }
+        if (eTitle) eTitle.textContent = isFavView ? 'لا توجد قوالب مفضلة لديك الآن' : 'لا توجد نتائج مطابقة';
+        if (eHint) eHint.classList.toggle('hidden', !isFavView);
+        if (eNote) eNote.classList.toggle('hidden', !isFavView);
         templatesGrid.classList.add('hidden');
         emptyStateEl.classList.remove('hidden');
         return;
@@ -982,7 +1067,7 @@
       });
       renderTemplates();
     }));
-    resetFiltersBtn.addEventListener('click', () => {
+    if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', () => {
       searchInput.value = ''; searchQuery = ''; clearSearchBtn.classList.add('hidden'); clearSearchBtn.classList.remove('flex'); activeCategory = 'الكل';
       filterButtons.forEach((b, i) => {
         const f = i === 0;
