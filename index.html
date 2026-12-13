@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- إصدار Index-03  -->
+<!-- إصدار Index-04  -->
 
 <html lang="ar" dir="rtl">
 <head>
@@ -37,13 +37,13 @@
   <style>
     :root{ --c-bg:238 246 255;--c-card:255 255 255;--c-soft:242 244 247;--c-line:212 223 237;--c-line2:191 205 222;--c-ink:1 18 40;--c-body:57 70 87;--c-muted:82 94 109;--c-faint:128 136 148;--c-navy:2 40 89;--c-brand:2 40 89;--c-brand2:11 94 215;--c-royal:11 94 215;--c-accent:242 92 5;--c-accent2:255 138 61;--c-tintA:254 239 230;--c-tintAb:251 206 180;--c-tintB:231 239 251;--c-tintBb:194 215 245;--sh:0 12px 26px -14px rgb(1 18 40 / .16); --f-display:'IBM Plex Sans Arabic'; --f-body:'IBM Plex Sans Arabic'; --rl:6px; --rx:10px; --r2x:14px; --pat:linear-gradient(rgb(var(--c-navy)/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--c-navy)/.05) 1px,transparent 1px); --pat-size:30px 30px; --hero:rgb(var(--c-card)); }
     html[data-theme="dark"]{ --c-bg:1 15 34;--c-card:19 32 49;--c-soft:29 41 58;--c-line:44 56 72;--c-line2:67 77 91;--c-ink:245 246 248;--c-body:209 212 215;--c-muted:179 183 189;--c-faint:141 147 156;--c-navy:235 238 242;--c-brand:53 83 122;--c-brand2:23 102 217;--c-royal:145 183 237;--c-accent:243 102 20;--c-accent2:255 138 61;--c-tintA:40 27 29;--c-tintAb:109 50 21;--c-tintB:3 29 67;--c-tintBb:5 51 115;--sh:0 12px 26px -14px rgb(0 0 0 / .65); color-scheme:dark; }
-    html[data-theme="dark"] .site-header{ --c-bg:238 246 255;--c-card:255 255 255;--c-soft:242 244 247;--c-line:212 223 237;--c-line2:191 205 222;--c-ink:1 18 40;--c-body:57 70 87;--c-muted:82 94 109;--c-faint:128 136 148;--c-navy:2 40 89;--c-brand:2 40 89;--c-brand2:11 94 215;--c-royal:11 94 215;--c-accent:242 92 5;--c-accent2:255 138 61;--c-tintA:254 239 230;--c-tintAb:251 206 180;--c-tintB:231 239 251;--c-tintBb:194 215 245;--sh:0 12px 26px -14px rgb(1 18 40 / .16); }
+    html[data-theme="dark"] .site-header, html[data-theme="dark"] .site-footer{ --c-bg:238 246 255;--c-card:255 255 255;--c-soft:242 244 247;--c-line:212 223 237;--c-line2:191 205 222;--c-ink:1 18 40;--c-body:57 70 87;--c-muted:82 94 109;--c-faint:128 136 148;--c-navy:2 40 89;--c-brand:2 40 89;--c-brand2:11 94 215;--c-royal:11 94 215;--c-accent:242 92 5;--c-accent2:255 138 61;--c-tintA:254 239 230;--c-tintAb:251 206 180;--c-tintB:231 239 251;--c-tintBb:194 215 245;--sh:0 12px 26px -14px rgb(1 18 40 / .16); }
     html{ scroll-behavior:smooth; font-family:var(--f-body),sans-serif; background-color:rgb(var(--c-bg)); color:rgb(var(--c-ink)); }
     body{ background-color:rgb(var(--c-bg)); color:rgb(var(--c-ink)); overflow-x:clip; transition:background-color .25s ease,color .25s ease; }
     h1,h2,h3,h4,.font-display{ font-family:var(--f-display),sans-serif; }
     .marketing-canvas{ background-color:rgb(var(--c-bg)); background-image:var(--pat); background-size:var(--pat-size); }
     /* الشريط العلوي: أبيض صريح دون أي تأثير زجاجي */
-    .site-header{ background:#ffffff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .site-header, .site-footer{ background:#ffffff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
     html body #about-prezfect.hero-sec{ background:var(--hero); }
     .clean-card{ background:rgb(var(--c-card)) !important; border:1px solid rgb(var(--c-line)) !important; border-top:3px solid rgb(var(--c-accent)) !important; border-radius:var(--r2x); box-shadow:var(--sh); transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; }
     .clean-card:hover{ transform:translateY(-3px); border-top-color:rgb(var(--c-royal)) !important; box-shadow:0 18px 34px -14px rgb(var(--c-ink) / .2); }
@@ -307,7 +307,8 @@
     </section>
   </main>
 
-  <footer class="border-t border-line bg-card py-1 mt-auto">
+
+	<footer class="site-footer border-t border-line bg-card py-1 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-0 sm:gap-3 text-[13px] text-faint">
       <div>
         <span class="inline-flex items-center gap-1">
@@ -316,7 +317,7 @@
           <span>منصة العروض التقديمية الاحترافية</span>
         </span>
       </div>
-       <div class="text-faint -mt-1.75 sm:mt-1.75">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
+       <div class="text-faint -mt-1.35 sm:mt-1.35">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
     </div>
   </footer>
 
