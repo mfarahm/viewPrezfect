@@ -137,7 +137,7 @@
         </div>
 
         <div class="flex flex-nowrap items-stretch justify-center gap-1.5 sm:gap-2 pt-0 w-full">
-          <a href="#templates-catalog" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 px-1.5 sm:px-4 py-2 sm:py-3 rounded-lg bg-gradient-to-l from-amberFlame to-amberWarm text-white font-display font-semibold text-[12.5px] sm:text-[14.5px] shadow-sm shadow-amberFlame/25 hover:brightness-105 transition">
+          <a href="#templates-catalog" class="inline-flex flex-1 sm:flex-none items-center justify-center whitespace-nowrap gap-1.5 px-1.5 sm:px-4 py-3 sm:py-4 rounded-lg bg-gradient-to-l from-amberFlame to-amberWarm text-white font-display font-semibold text-[12.5px] sm:text-[14.5px] shadow-sm shadow-amberFlame/25 hover:brightness-105 transition">
 						 <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
             <span>استكشف القوالب الآن</span>
           </a>
@@ -308,7 +308,7 @@
   </main>
 
 
-	<footer class="site-footer border-t border-line bg-card py-1 mt-auto">
+  <footer class="site-footer border-t border-line bg-card pt-1 pb-2 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-0 sm:gap-3 text-[13px] text-faint">
       <div>
         <span class="inline-flex items-center gap-1">
@@ -317,7 +317,7 @@
           <span>منصة العروض التقديمية الاحترافية</span>
         </span>
       </div>
-       <div class="text-faint -mt-1 sm:mt-1">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
+       <div class="text-faint -mt-1.35 sm:mt-1.35">جميع الحقوق محفوظة © د. محمد فرح متولي 2026</div>
     </div>
   </footer>
 
@@ -795,7 +795,7 @@
       clickablePreviewArea.className = 'cursor-pointer flex-1 flex flex-col';
       clickablePreviewArea.tabIndex = 0;
       clickablePreviewArea.setAttribute('role', 'button');
-      clickablePreviewArea.setAttribute('aria-label', `فتح معاينة الصور للقالب ${template.code}`);
+			clickablePreviewArea.setAttribute('aria-label', `فتح معاينة القالب ${template.code} وطلب تنفيذه`);
 
       const previewBox = document.createElement('div');
       previewBox.className = 'template-preview-box';
@@ -863,7 +863,7 @@
       const albumBtn = document.createElement('button');
       albumBtn.type = 'button';
       albumBtn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-soft hover:bg-tintA text-navyDeep hover:text-amberFlame border border-line/80 hover:border-tintAb text-[13px] font-bold transition';
-      albumBtn.innerHTML = `<i class="fa-solid fa-images text-[13px]" aria-hidden="true"></i><span>معاينة الصور</span>`;
+      albumBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-[13px]" aria-hidden="true"></i><span>معاينة وتنفيذ</span>`;
       albumBtn.addEventListener('click', () => openAlbumModal(template, 0));
 
       const previewDirectLink = document.createElement('a');
