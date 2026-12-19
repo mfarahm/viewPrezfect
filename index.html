@@ -1272,9 +1272,9 @@
         decorateCards();
       }
 
-      /* ---------- فتح نافذة القالب: تسجيل مشاهدة + رسالة واتساب باسم القالب ---------- */
+/* ---------- فتح نافذة القالب: تسجيل مشاهدة + رسالة واتساب باسم القالب + حساب الطلبات ---------- */
       function buildWhatsappLink(code, base) {
-       const msg = "مرحبًا، أريد طلب هذا القالب:\n*" + code + "*\nما التفاصيل المطلوبة؟\nوما تكلفة الخدمة؟";
+        const msg = "مرحبًا، أريد طلب هذا القالب:\n*" + code + "*\nما التفاصيل المطلوبة؟\nوما تكلفة الخدمة؟";
         return base + "?text=" + encodeURIComponent(msg);
       }
 
@@ -1289,6 +1289,16 @@
           const digits = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
           const base = digits ? "https://wa.me/" + digits : wa.dataset.waBase;
           if (base) wa.setAttribute("href", buildWhatsappLink(code, base));
+
+          /* تسجيل ضغطة واتساب (الطلبات) للقالب المفتوح حاليًا */
+          if (db) {
+            wa.onclick = function () {
+              const clickRef = ref(db, "whatsapp_clicks/" + safeKey(code));
+              runTransaction(clickRef, function (cur) {
+                return (Number(cur) || 0) + 1;
+              }).catch(function () {});
+            };
+          }
         }
 
         /* مشاهدة: كل فتح للنافذة يُحسب */
