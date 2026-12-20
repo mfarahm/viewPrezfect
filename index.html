@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 
-<!-- إصدار Index-04  -->
+<!-- إصدار Index-05  -->
 
 <html lang="ar" dir="rtl">
 <head>
+
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>try{if(localStorage.getItem("prezfect-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
   <title>Prezfect — عروض تقديمية احترافية</title>
 
   <link rel="icon" type="image/png" href="Assets/favicon.png" />
-	
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -310,10 +312,10 @@
   </main>
 
 
-  <footer class="site-footer border-t border-line bg-card pt-1 pb-2 mt-auto">
+  <footer class="site-footer border-t border-line bg-card pt-1.5 pb-2 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-0 sm:gap-3 text-[13px] text-faint">
       <div>
-        <span class="inline-flex items-center gap-1">
+        <span class="inline-flex items-center gap-1 pt-1 pb-0 mt-auto">
           <img src="Assets/prezfect-logo.png" alt="شعار Prezfect" style="height:22px;width:auto;max-width:110px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
           <span dir="ltr" class="font-display font-bold" style="display:none"><span class="text-navyDeep">Prez</span><span class="text-amberFlame">fect</span></span>
           <span>منصة العروض التقديمية الاحترافية</span>
@@ -1107,6 +1109,77 @@
       });
     })();
   </script>
+
+  <script>
+    /* روابط مباشرة لنوافذ القوالب: https://prezfect.pages.dev/#Prezfect_Theme-0050
+       تعمل تلقائيًا مع أي قالب يُضاف إلى TEMPLATES_DATA (المفتاح هو حقل code، ويُقبل أيضًا الرقم وحده مثل #0050) */
+    (function initTemplateDeepLinks() {
+      const modal = document.getElementById('album-modal');
+      const titleEl = document.getElementById('modal-template-title');
+      if (!modal || !titleEl || typeof TEMPLATES_DATA === 'undefined' || typeof openAlbumModal !== 'function') return;
+
+      const isOpen = () => !modal.classList.contains('hidden');
+      const parseHash = (h) => {
+        const raw = String(h || '').replace(/^#/, '');
+        try { return decodeURIComponent(raw).trim(); } catch (e) { return raw.trim(); }
+      };
+      const findTemplate = (key) => {
+        if (!key) return null;
+        const k = key.toLowerCase();
+        let t = TEMPLATES_DATA.find((x) => String(x.code).toLowerCase() === k);
+        if (!t && /^\d{1,4}$/.test(k)) t = TEMPLATES_DATA.find((x) => String(x.num) === k.padStart(4, '0'));
+        return t || null;
+      };
+      const baseUrl = () => location.pathname + location.search;
+      let shownCode = '';
+
+      /* عند فتح النافذة (من أي مصدر: بطاقة، رابط...) نضع كود القالب في الرابط؛ وعند الإغلاق نزيله */
+      let wasOpen = false;
+      new MutationObserver(() => {
+        const open = isOpen();
+        if (open && !wasOpen) {
+          shownCode = (titleEl.textContent || '').trim();
+          if (shownCode) history.replaceState(history.state, '', baseUrl() + '#' + shownCode);
+        } else if (!open && wasOpen) {
+          if (shownCode && parseHash(location.hash).toLowerCase() === shownCode.toLowerCase()) {
+            history.replaceState(history.state, '', baseUrl());
+          }
+          shownCode = '';
+        }
+        wasOpen = open;
+      }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+      /* تغيّر الجزء بعد # أثناء بقاء الصفحة مفتوحة (لصق رابط قالب آخر في نفس التبويب) */
+      window.addEventListener('hashchange', (e) => {
+        const t = findTemplate(parseHash(new URL(e.newURL).hash));
+        if (!t) return;
+        /* تنقّل بزر الرجوع/التقدّم إلى مدخل قديم فيه # لنافذة: لا نعيد فتحها، ننظّف الرابط فقط */
+        if (history.state && history.state.pfModal) { history.replaceState(history.state, '', baseUrl()); return; }
+        if (isOpen() && shownCode === t.code) return;
+        const wasShowing = isOpen();
+        /* نزيل الـ # من المدخل الذي أنشأه المتصفح، فيرجع زر الإغلاق إلى رابط نظيف ولا تُفتح النافذة من جديد */
+        history.replaceState(history.state, '', baseUrl());
+        openAlbumModal(t, 0);
+        if (wasShowing) {
+          shownCode = t.code;
+          history.replaceState(history.state, '', baseUrl() + '#' + t.code);
+        }
+      });
+
+      /* فتح الرابط المباشر عند تحميل الصفحة.
+         نزيل الجزء # أولًا ثم تعيده النافذة عند فتحها، حتى يبقى سجل المتصفح (زر الرجوع) سليمًا. */
+      const openInitial = () => {
+        const initial = findTemplate(parseHash(location.hash));
+        if (!initial) return;
+        history.replaceState(history.state, '', baseUrl());
+        openAlbumModal(initial, 0);
+      };
+      /* ننتظر اكتمال تحميل الصفحة: بعض المتصفحات تحوّل pushState قبل ذلك إلى replaceState فيفسد زر الإغلاق */
+      if (document.readyState === 'complete') setTimeout(openInitial, 0);
+      else window.addEventListener('load', () => setTimeout(openInitial, 0));
+    })();
+  </script>
+
   <script>
     (function initThemeToggle() {
       const root = document.documentElement;
