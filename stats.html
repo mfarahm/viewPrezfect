@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem("prezfect-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <title>لوحة إحصائيات Prezfect — كشف الزيارات والمشاهدات</title>
+  <link rel="icon" type="image/png" href="Assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['var(--f-display)', 'sans-serif'], sans: ['var(--f-body)', 'sans-serif'] },
+          borderRadius: { lg: 'var(--rl)', xl: 'var(--rx)', '2xl': 'var(--r2x)' },
+          colors: Object.fromEntries(Object.entries({
+            surface:'bg', frost:'card', ink:'ink', navyDeep:'navy', royalBlue:'royal', amberFlame:'accent', amberWarm:'accent2', muted:'muted',
+            brand:'brand', brand2:'brand2', card:'card', soft:'soft', line:'line', line2:'line2', body:'body', faint:'faint',
+            tintA:'tintA', tintAb:'tintAb', tintB:'tintB', tintBb:'tintBb'
+          }).map(([k,v]) => [k, 'rgb(var(--c-' + v + ') / <alpha-value>)']))
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root{ --c-bg:238 246 255;--c-card:255 255 255;--c-soft:242 244 247;--c-line:212 223 237;--c-line2:191 205 222;--c-ink:1 18 40;--c-body:57 70 87;--c-muted:82 94 109;--c-faint:128 136 148;--c-navy:2 40 89;--c-brand:2 40 89;--c-brand2:11 94 215;--c-royal:11 94 215;--c-accent:242 92 5;--c-accent2:255 138 61;--c-tintA:254 239 230;--c-tintAb:251 206 180;--c-tintB:231 239 251;--c-tintBb:194 215 245;--sh:0 12px 26px -14px rgb(1 18 40 / .16); --f-display:'IBM Plex Sans Arabic'; --f-body:'IBM Plex Sans Arabic'; --rl:6px; --rx:10px; --r2x:14px; --pat:linear-gradient(rgb(var(--c-navy)/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--c-navy)/.05) 1px,transparent 1px); --pat-size:30px 30px; }
+    html[data-theme="dark"]{ --c-bg:1 15 34;--c-card:19 32 49;--c-soft:29 41 58;--c-line:44 56 72;--c-line2:67 77 91;--c-ink:245 246 248;--c-body:209 212 215;--c-muted:179 183 189;--c-faint:141 147 156;--c-navy:235 238 242;--c-brand:53 83 122;--c-brand2:23 102 217;--c-royal:145 183 237;--c-accent:243 102 20;--c-accent2:255 138 61;--c-tintA:40 27 29;--c-tintAb:109 50 21;--c-tintB:3 29 67;--c-tintBb:5 51 115;--sh:0 12px 26px -14px rgb(0 0 0 / .65); color-scheme:dark; }
+    html[data-theme="dark"] .site-header, html[data-theme="dark"] .site-footer{ --c-bg:238 246 255;--c-card:255 255 255;--c-soft:242 244 247;--c-line:212 223 237;--c-line2:191 205 222;--c-ink:1 18 40;--c-body:57 70 87;--c-muted:82 94 109;--c-faint:128 136 148;--c-navy:2 40 89;--c-brand:2 40 89;--c-brand2:11 94 215;--c-royal:11 94 215;--c-accent:242 92 5;--c-accent2:255 138 61;--c-tintA:254 239 230;--c-tintAb:251 206 180;--c-tintB:231 239 251;--c-tintBb:194 215 245; }
+    html{ scroll-behavior:smooth; font-family:var(--f-body),sans-serif; background-color:rgb(var(--c-bg)); color:rgb(var(--c-ink)); }
+    body{ background-color:rgb(var(--c-bg)); color:rgb(var(--c-ink)); overflow-x:clip; transition:background-color .25s ease,color .25s ease; }
+    .marketing-canvas{ background-color:rgb(var(--c-bg)); background-image:var(--pat); background-size:var(--pat-size); }
+    .site-header, .site-footer{ background:#ffffff !important; }
+    .clean-card{ background:rgb(var(--c-card)); border:1px solid rgb(var(--c-line)); border-top:3px solid rgb(var(--c-accent)); border-radius:var(--r2x); box-shadow:var(--sh); }
+    .clean-card.blue-top{ border-top-color:rgb(var(--c-royal)); }
+    .brand-logo-img{ height:36px; width:auto; max-width:165px; object-fit:contain; display:block; }
+    .stats-table th, .stats-table td{ white-space:nowrap; }
+  </style>
+</head>
+<body id="top" class="marketing-canvas min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="site-header sticky top-0 z-30 border-b border-line">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#top" class="inline-flex items-center gap-2 focus:outline-none shrink-0" aria-label="العودة إلى أعلى صفحة الإحصائيات">
+          <img id="top-brand-logo" src="Assets/prezfect-logo.png" alt="شعار Prezfect" class="brand-logo-img" />
+          <span id="top-brand-logo-fallback" dir="ltr" class="hidden items-center px-3 py-1 rounded-xl bg-soft border border-line font-display font-bold text-lg">
+            <span style="color:#022859">Prez</span><span style="color:#f25c05">fect</span>
+          </span>
+        </a>
+        <span class="hidden sm:inline-block text-sm font-bold text-navyDeep border-r border-line pr-3 truncate">لوحة الكشف والإحصائيات</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>قراءة فقط — لا يزيد العدادات</span>
+        </span>
+        <button id="theme-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-soft border border-line2 text-navyDeep text-sm font-semibold hover:border-amberFlame transition">
+          <i id="theme-toggle-icon" class="fa-solid fa-moon text-[13px]" aria-hidden="true"></i>
+          <span id="theme-toggle-label" class="hidden sm:inline">داكن</span>
+        </button>
+        <a href="https://prezfect.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-l from-brand to-brand2 text-white text-sm font-semibold hover:brightness-110 transition">
+          <i class="fa-solid fa-up-right-from-square text-[12px]" aria-hidden="true"></i>
+          <span class="hidden sm:inline">الصفحة الدعائية</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 space-y-3.5">
+
+    <!-- العنوان + شريط الحالة المدمج مع عدد القوالب -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-tintA border border-tintAb/80 text-amberFlame text-xs font-bold mb-1">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <span>كشف مباشر للزيارات والمشاهدات والطلبات</span>
+        </div>
+        <h1 class="font-display font-bold text-xl sm:text-3xl text-navyDeep">إحصائيات منصة Prezfect</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-line">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="connection-status">جارٍ الاتصال…</span>
+        </span>
+        <span id="last-updated" class="px-2.5 py-1 rounded-full bg-card border border-line tabular-nums">—</span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tintB border border-tintBb text-royalBlue font-bold tabular-nums" title="عدد القوالب الحالية">
+          <i class="fa-solid fa-layer-group text-[11px]"></i>
+          <span id="header-templates-count">267</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- المربعات الأربعة (ارتفاع مضغوط + 2 في سطر على الهاتف) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="clean-card px-3 py-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] sm:text-xs font-bold text-muted">زيارات المنصة الآن</span>
+          <span class="w-6 h-6 rounded-md bg-tintA text-amberFlame flex items-center justify-center text-[11px]"><i class="fa-solid fa-globe"></i></span>
+        </div>
+        <div id="stat-visits" dir="ltr" class="font-display font-extrabold text-xl sm:text-2xl text-amberFlame tabular-nums leading-tight">—</div>
+        <div id="stat-visits-diff" class="text-[11px] text-muted mt-0.5 truncate">gallery_visits</div>
+      </div>
+
+      <div class="clean-card blue-top px-3 py-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] sm:text-xs font-bold text-muted">مشاهدات القوالب الآن</span>
+          <span class="w-6 h-6 rounded-md bg-tintB text-royalBlue flex items-center justify-center text-[11px]"><i class="fa-solid fa-eye"></i></span>
+        </div>
+        <div id="stat-total-views" dir="ltr" class="font-display font-extrabold text-xl sm:text-2xl text-royalBlue tabular-nums leading-tight">—</div>
+        <div id="stat-views-diff" class="text-[11px] text-muted mt-0.5 truncate">إجمالي كل القوالب</div>
+      </div>
+
+      <div class="clean-card px-3 py-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] sm:text-xs font-bold text-muted">إجمالي الطلبات</span>
+          <span class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center text-[11px]"><i class="fa-brands fa-whatsapp"></i></span>
+        </div>
+        <div id="stat-total-clicks" dir="ltr" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-700 tabular-nums leading-tight">0</div>
+        <div id="stat-clicks-diff" class="text-[11px] text-muted mt-0.5 truncate">whatsapp_clicks</div>
+      </div>
+
+      <div class="clean-card blue-top px-3 py-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] sm:text-xs font-bold text-muted">أعلى قالب مشاهدة</span>
+          <span class="w-6 h-6 rounded-md bg-tintB text-royalBlue flex items-center justify-center text-[11px]"><i class="fa-solid fa-trophy"></i></span>
+        </div>
+        <div id="stat-top-name" dir="ltr" class="font-display font-bold text-sm sm:text-base text-navyDeep truncate leading-tight">—</div>
+        <div id="stat-top-views" class="text-[11px] text-muted mt-0.5 tabular-nums">—</div>
+      </div>
+    </div>
+
+    <!-- اللقطات المتعددة والمقارنة والتقرير -->
+    <div class="clean-card blue-top p-3.5 sm:p-4 space-y-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-navyDeep flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-royalBlue"></i>
+            <span>اللقطات المحفوظة والمقارنة والتقرير</span>
+          </h2>
+          <p class="text-xs text-muted">احفظ عدة لقطات بأسماء أحداث، ثم اختر أي لقطة للمقارنة أو تعديلها أو حذفها.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select id="snapshot-select" class="min-w-[13.5rem] flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-soft border border-line2 text-xs sm:text-sm text-ink focus:outline-none focus:border-amberFlame">
+            <option value="">— اختر لقطة للمقارنة —</option>
+          </select>
+
+          <button id="edit-snapshot-btn" type="button" disabled title="تعديل اسم اللقطة" class="px-2.5 py-2 rounded-xl bg-soft border border-line2 text-navyDeep text-xs sm:text-sm font-semibold disabled:opacity-40 hover:border-royalBlue transition">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+
+          <button id="delete-snapshot-btn" type="button" disabled title="حذف اللقطة" class="px-2.5 py-2 rounded-xl bg-soft border border-line2 text-rose-600 text-xs sm:text-sm font-semibold disabled:opacity-40 hover:border-rose-400 transition">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+
+          <button id="open-report-btn" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-l from-brand to-brand2 text-white text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>تقرير الفروقات</span>
+          </button>
+
+          <button id="reset-live-btn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-soft border border-line2 text-navyDeep text-xs sm:text-sm font-semibold hover:border-amberFlame transition">
+            إلغاء
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-line/70">
+        <input id="snapshot-label-input" type="text" placeholder="اسم أو حدث اللقطة (مثال: بعد منشور فيسبوك)..." class="flex-1 px-3 py-2 rounded-xl bg-soft border border-line2 text-xs sm:text-sm text-ink placeholder:text-faint focus:outline-none focus:border-amberFlame" />
+        <button id="save-snapshot-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-tintA border border-tintAb text-amberFlame text-xs sm:text-sm font-bold hover:brightness-95 transition shrink-0">
+          <i class="fa-solid fa-camera"></i>
+          <span>حفظ لقطة جديدة</span>
+        </button>
+      </div>
+
+      <div id="compare-banner" class="hidden text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 bg-tintB/70 border border-tintBb text-navyDeep"></div>
+    </div>
+
+    <!-- شريط البحث والترتيب والتحديث والتصدير -->
+    <div class="bg-card border border-line rounded-2xl p-2.5 sm:p-3 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-faint text-xs sm:text-sm"></i>
+        <input id="search-input" type="search" placeholder="ابحث باسم القالب أو رقمه (مثال: 0113)..." class="w-full pr-9 pl-3 py-2 rounded-xl bg-soft border border-line2 text-xs sm:text-sm text-ink placeholder:text-faint focus:outline-none focus:border-amberFlame" />
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <select id="sort-select" class="flex-1 sm:flex-initial px-2.5 py-2 rounded-xl bg-soft border border-line2 text-xs sm:text-sm text-ink focus:outline-none focus:border-amberFlame">
+          <option value="views-desc">الأكثر مشاهدة</option>
+          <option value="clicks-desc">الأكثر طلبات</option>
+          <option value="views-asc">الأقل مشاهدة</option>
+          <option value="num-asc">الرقم (تصاعدي)</option>
+          <option value="num-desc">الرقم (تنازلي)</option>
+        </select>
+
+        <button id="refresh-btn" type="button" title="تحديث القراءة" aria-label="تحديث القراءة" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-soft border border-line2 text-navyDeep hover:border-amberFlame transition shrink-0">
+          <i class="fa-solid fa-rotate text-xs sm:text-sm"></i>
+        </button>
+
+        <button id="export-excel-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition shrink-0">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>تصدير Excel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- جدول القوالب المضغوط (بدون عمود التصنيف والرابط) -->
+    <div class="bg-card border border-line rounded-2xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="stats-table w-full text-xs sm:text-sm text-right">
+          <thead class="bg-soft border-b border-line text-navyDeep font-display">
+            <tr>
+              <th class="px-2.5 py-2.5 font-bold w-12 text-center">#</th>
+              <th class="px-2.5 py-2.5 font-bold">القالب</th>
+              <th class="px-2.5 py-2.5 font-bold text-center"><i class="fa-solid fa-eye text-amberFlame ml-1"></i>الآن</th>
+              <th class="px-2.5 py-2.5 font-bold text-center"><i class="fa-solid fa-hand-pointer text-emerald-700 ml-1"></i>الآن</th>
+              <th id="th-cmp-views" class="hidden px-2.5 py-2.5 font-bold text-center"><i class="fa-solid fa-eye text-muted ml-1"></i>سابقًا</th>
+              <th id="th-cmp-clicks" class="hidden px-2.5 py-2.5 font-bold text-center"><i class="fa-solid fa-hand-pointer text-muted ml-1"></i>سابقًا</th>
+              <th id="th-cmp-diff-views" class="hidden px-2.5 py-2.5 font-bold text-center">فارق <i class="fa-solid fa-eye text-amberFlame"></i></th>
+              <th id="th-cmp-diff-clicks" class="hidden px-2.5 py-2.5 font-bold text-center">فارق <i class="fa-solid fa-hand-pointer text-emerald-700"></i></th>
+            </tr>
+          </thead>
+          <tbody id="templates-tbody" class="divide-y divide-line">
+            <tr><td colspan="8" class="px-4 py-8 text-center text-muted">جارٍ تحميل البيانات…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-line py-2 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-faint">
+      <span class="inline-flex items-center gap-2">
+        <img src="Assets/prezfect-logo.png" alt="شعار Prezfect" style="height:20px;width:auto;object-fit:contain" onerror="this.style.display='none'" />
+        <span>لوحة إحصائيات Prezfect (قراءة فقط)</span>
+      </span>
+      <span>جميع الحقوق محفوظة © د. محمد فرح متولي 2026</span>
+    </div>
+  </footer>
+
+  <!-- نافذة تقرير الفروقات (تحديث حي + إغلاق بالخلفية والرجوع) -->
+  <div id="report-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 p-3 sm:p-5">
+    <div id="report-panel" class="bg-surface border border-line rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-card border-b border-line">
+        <div class="min-w-0">
+          <h3 class="font-display font-bold text-sm sm:text-base text-navyDeep">تقرير الزيادات والتغييرات (مباشر)</h3>
+          <p id="report-subtitle" class="text-xs text-muted truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="refresh-report-btn" type="button" title="تحديث التقرير" aria-label="تحديث التقرير" class="w-8 h-8 rounded-lg border border-line bg-soft text-navyDeep hover:border-amberFlame flex items-center justify-center transition">
+            <i class="fa-solid fa-rotate text-xs"></i>
+          </button>
+          <button id="export-report-excel-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>تصدير Excel</span>
+          </button>
+          <button id="close-report-btn" type="button" aria-label="إغلاق التقرير" class="w-8 h-8 rounded-lg border border-line bg-soft text-body hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="report-body" class="p-4 overflow-y-auto space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const img = document.getElementById('top-brand-logo');
+      const fb = document.getElementById('top-brand-logo-fallback');
+      if(img && fb){
+        img.addEventListener('error', () => { img.classList.add('hidden'); fb.classList.remove('hidden'); fb.classList.add('inline-flex'); });
+      }
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+      function paint(){
+        const dark = root.getAttribute('data-theme') === 'dark';
+        icon.className = dark ? 'fa-solid fa-sun text-[13px]' : 'fa-solid fa-moon text-[13px]';
+        label.textContent = dark ? 'فاتح' : 'داكن';
+      }
+      btn.addEventListener('click', () => {
+        const dark = root.getAttribute('data-theme') !== 'dark';
+        if(dark) root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+        try{ localStorage.setItem('prezfect-theme', dark ? 'dark' : 'light'); }catch(e){}
+        paint();
+      });
+      paint();
+    })();
+  </script>
+
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, onValue, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA5xYXrZrrwA6ws8WRyMr2dIHXlWBVn3FE",
+      authDomain: "aaaaaa-5b453.firebaseapp.com",
+      databaseURL: "https://aaaaaa-5b453-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "aaaaaa-5b453",
+      storageBucket: "aaaaaa-5b453.firebasestorage.app",
+      messagingSenderId: "722031681124",
+      appId: "1:722031681124:web:0d45ca14b0413d9954c971"
+    };
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const BASE_COUNT = 267;
+    const BASE_TEMPLATES = Array.from({ length: BASE_COUNT }, (_, i) => {
+      const num = String(i + 1).padStart(4, '0');
+      const fullCode = `Prezfect_Theme-${num}`;
+      return { num, fullCode, shortCode: `Theme-${num}` };
+    });
+
+    const LOCAL_SNAPS_KEY = 'prezfect_named_snapshots_v2';
+    const safeKey = (t) => String(t).trim().replace(/[.#$\[\]\/\s]/g, '_');
+    const fmt = (n) => (Number(n) || 0).toLocaleString('en-US');
+    const stripPrefix = (code) => String(code || '').replace(/^Prezfect_/i, '');
+
+    function formatDateOnly(ts) {
+      const d = new Date(ts);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}/${mm}/${dd}`;
+    }
+
+    function formatDateTimeArabic(ts) {
+      const d = new Date(ts);
+      const dateStr = formatDateOnly(ts);
+      let h = d.getHours();
+      const min = String(d.getMinutes()).padStart(2, '0');
+      const period = h >= 12 ? 'م' : 'ص';
+      h = h % 12 || 12;
+      const hh = String(h).padStart(2, '0');
+      const arDigits = (s) => s.replace(/\d/g, (x) => '٠١٢٣٤٥٦٧٨٩'[x]);
+      return `${dateStr} - ${arDigits(`${hh}:${min}`)} ${period}`;
+    }
+
+    let currentVisits = 0;
+    let viewsMap = {};
+    let clicksMap = {};
+    let snapshots = {};
+    let activeSnapshotId = null;
+
+    const statusEl = document.getElementById('connection-status');
+    const lastUpdatedEl = document.getElementById('last-updated');
+    const headerCountEl = document.getElementById('header-templates-count');
+    const statVisitsEl = document.getElementById('stat-visits');
+    const statTotalViewsEl = document.getElementById('stat-total-views');
+    const statTotalClicksEl = document.getElementById('stat-total-clicks');
+    const statTopNameEl = document.getElementById('stat-top-name');
+    const statTopViewsEl = document.getElementById('stat-top-views');
+    const statVisitsDiffEl = document.getElementById('stat-visits-diff');
+    const statViewsDiffEl = document.getElementById('stat-views-diff');
+    const statClicksDiffEl = document.getElementById('stat-clicks-diff');
+
+    const snapshotSelect = document.getElementById('snapshot-select');
+    const editSnapshotBtn = document.getElementById('edit-snapshot-btn');
+    const deleteSnapshotBtn = document.getElementById('delete-snapshot-btn');
+    const snapshotLabelInput = document.getElementById('snapshot-label-input');
+    const saveSnapshotBtn = document.getElementById('save-snapshot-btn');
+    const resetLiveBtn = document.getElementById('reset-live-btn');
+    const openReportBtn = document.getElementById('open-report-btn');
+    const compareBanner = document.getElementById('compare-banner');
+
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+    const tbody = document.getElementById('templates-tbody');
+    const thCmpViews = document.getElementById('th-cmp-views');
+    const thCmpClicks = document.getElementById('th-cmp-clicks');
+    const thCmpDiffViews = document.getElementById('th-cmp-diff-views');
+    const thCmpDiffClicks = document.getElementById('th-cmp-diff-clicks');
+
+    const reportModal = document.getElementById('report-modal');
+    const reportBody = document.getElementById('report-body');
+    const reportSubtitle = document.getElementById('report-subtitle');
+    let reportPushedState = false;
+    let lastReportData = null;
+
+    try {
+      const loc = JSON.parse(localStorage.getItem(LOCAL_SNAPS_KEY) || '{}');
+      if (loc && typeof loc === 'object') snapshots = { ...loc };
+    } catch (e) {}
+
+    function persistSnapshotsLocal() {
+      try { localStorage.setItem(LOCAL_SNAPS_KEY, JSON.stringify(snapshots)); } catch (e) {}
+    }
+
+    function getAllTemplateCodes() {
+      const map = new Map();
+      BASE_TEMPLATES.forEach((t) => map.set(t.fullCode, t));
+      Object.keys(viewsMap || {}).forEach((k) => {
+        if (/^Prezfect_Theme-\d+$/i.test(k) && !map.has(k)) {
+          const num = (k.match(/(\d+)$/) || ['0000'])[0].padStart(4, '0');
+          map.set(k, { num, fullCode: k, shortCode: stripPrefix(k) });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function getViewsFor(fullCode) {
+      return Number(viewsMap[safeKey(fullCode)] ?? viewsMap[fullCode] ?? 0) || 0;
+    }
+    function getClicksFor(fullCode) {
+      return Number(clicksMap[safeKey(fullCode)] ?? clicksMap[fullCode] ?? 0) || 0;
+    }
+
+    function renderSnapshotDropdown() {
+      const list = Object.values(snapshots).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      snapshotSelect.innerHTML = `<option value="">— اختر لقطة (${list.length}) —</option>` + list.map((s) => {
+        const label = s.label || 'لقطة';
+        const dateOnly = formatDateOnly(s.createdAt || Date.now());
+        return `<option value="${s.id}" ${activeSnapshotId === s.id ? 'selected' : ''}>${label} ${dateOnly}</option>`;
+      }).join('');
+      const hasSel = !!(activeSnapshotId && snapshots[activeSnapshotId]);
+      editSnapshotBtn.disabled = !hasSel;
+      deleteSnapshotBtn.disabled = !hasSel;
+      openReportBtn.disabled = !hasSel;
+    }
+
+    async function createSnapshot() {
+      const now = Date.now();
+      const id = `snap_${now}`;
+      const label = snapshotLabelInput.value.trim() || 'لقطة إحصائية';
+      const snap = {
+        id,
+        label,
+        createdAt: now,
+        visits: currentVisits,
+        views: { ...viewsMap },
+        clicks: { ...clicksMap }
+      };
+      snapshots[id] = snap;
+      persistSnapshotsLocal();
+      snapshotLabelInput.value = '';
+      activeSnapshotId = id;
+      renderSnapshotDropdown();
+      render();
+      try { await set(ref(db, `stats_snapshots/${id}`), snap); } catch (e) {}
+    }
+
+    async function editSelectedSnapshot() {
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+      if (!snap) return;
+      const nextLabel = prompt('تعديل اسم/حدث اللقطة:', snap.label || '');
+      if (nextLabel === null) return;
+      snap.label = nextLabel.trim() || 'لقطة إحصائية';
+      snapshots[snap.id] = snap;
+      persistSnapshotsLocal();
+      renderSnapshotDropdown();
+      render();
+      if (!reportModal.classList.contains('hidden')) renderReportModal();
+      try { await set(ref(db, `stats_snapshots/${snap.id}`), snap); } catch (e) {}
+    }
+
+    async function deleteSelectedSnapshot() {
+      const id = activeSnapshotId;
+      const snap = id ? snapshots[id] : null;
+      if (!snap) return;
+      if (!confirm(`حذف اللقطة "${snap.label} ${formatDateOnly(snap.createdAt)}"؟`)) return;
+      delete snapshots[id];
+      activeSnapshotId = null;
+      persistSnapshotsLocal();
+      renderSnapshotDropdown();
+      render();
+      closeReportModal(false);
+      try { await remove(ref(db, `stats_snapshots/${id}`)); } catch (e) {}
+    }
+
+    function getRows() {
+      const all = getAllTemplateCodes();
+      const q = searchInput.value.trim().toLowerCase();
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+
+      let rows = all.map((t) => {
+        const nowViews = getViewsFor(t.fullCode);
+        const nowClicks = getClicksFor(t.fullCode);
+        const pastViews = snap ? (Number(snap.views?.[safeKey(t.fullCode)] ?? snap.views?.[t.fullCode] ?? 0) || 0) : null;
+        const pastClicks = snap ? (Number(snap.clicks?.[safeKey(t.fullCode)] ?? snap.clicks?.[t.fullCode] ?? 0) || 0) : null;
+        return {
+          ...t,
+          nowViews,
+          nowClicks,
+          pastViews,
+          pastClicks,
+          diffViews: snap ? nowViews - pastViews : null,
+          diffClicks: snap ? nowClicks - pastClicks : null,
+          url: `https://prezfect.pages.dev/#${t.fullCode}`
+        };
+      });
+
+      if (q) {
+        rows = rows.filter((r) => r.shortCode.toLowerCase().includes(q) || r.fullCode.toLowerCase().includes(q) || r.num.includes(q));
+      }
+
+      const sort = sortSelect.value;
+      if (sort === 'views-desc') rows.sort((a, b) => b.nowViews - a.nowViews || a.num.localeCompare(b.num));
+      else if (sort === 'clicks-desc') rows.sort((a, b) => b.nowClicks - a.nowClicks || b.nowViews - a.nowViews);
+      else if (sort === 'views-asc') rows.sort((a, b) => a.nowViews - b.nowViews || a.num.localeCompare(b.num));
+      else if (sort === 'num-asc') rows.sort((a, b) => a.num.localeCompare(b.num));
+      else if (sort === 'num-desc') rows.sort((a, b) => b.num.localeCompare(a.num));
+
+      return rows;
+    }
+
+    function render() {
+      const all = getAllTemplateCodes();
+      headerCountEl.textContent = String(all.length);
+
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+      const totalViews = all.reduce((s, t) => s + getViewsFor(t.fullCode), 0);
+      const totalClicks = all.reduce((s, t) => s + getClicksFor(t.fullCode), 0);
+
+      statVisitsEl.textContent = fmt(currentVisits);
+      statTotalViewsEl.textContent = fmt(totalViews);
+      statTotalClicksEl.textContent = fmt(totalClicks);
+
+      const top = [...all].map((t) => ({ shortCode: t.shortCode, v: getViewsFor(t.fullCode) })).sort((a, b) => b.v - a.v)[0];
+      if (top && top.v > 0) {
+        statTopNameEl.textContent = top.shortCode;
+        statTopViewsEl.textContent = `${fmt(top.v)} مشاهدة`;
+      }
+
+      if (snap) {
+        const snapViews = Object.values(snap.views || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const snapClicks = Object.values(snap.clicks || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const vDiff = currentVisits - (Number(snap.visits) || 0);
+        const tDiff = totalViews - snapViews;
+        const cDiff = totalClicks - snapClicks;
+        statVisitsDiffEl.textContent = `اللقطة: ${fmt(snap.visits)} (${vDiff >= 0 ? '+' : ''}${fmt(vDiff)})`;
+        statViewsDiffEl.textContent = `اللقطة: ${fmt(snapViews)} (${tDiff >= 0 ? '+' : ''}${fmt(tDiff)})`;
+        statClicksDiffEl.textContent = `اللقطة: ${fmt(snapClicks)} (${cDiff >= 0 ? '+' : ''}${fmt(cDiff)})`;
+        compareBanner.classList.remove('hidden');
+        compareBanner.textContent = `مقارنة الحالي باللقطة: "${snap.label}" (${formatDateTimeArabic(snap.createdAt || Date.now())})`;
+        resetLiveBtn.classList.remove('hidden');
+      } else {
+        statVisitsDiffEl.textContent = 'gallery_visits';
+        statViewsDiffEl.textContent = 'إجمالي كل القوالب';
+        statClicksDiffEl.textContent = 'whatsapp_clicks';
+        compareBanner.classList.add('hidden');
+        resetLiveBtn.classList.add('hidden');
+      }
+
+      thCmpViews.classList.toggle('hidden', !snap);
+      thCmpClicks.classList.toggle('hidden', !snap);
+      thCmpDiffViews.classList.toggle('hidden', !snap);
+      thCmpDiffClicks.classList.toggle('hidden', !snap);
+
+      const rows = getRows();
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-muted">لا توجد نتائج مطابقة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const cmpCells = snap ? `
+          <td dir="ltr" class="px-2.5 py-2 font-mono text-center tabular-nums text-body">${fmt(r.pastViews)}</td>
+          <td dir="ltr" class="px-2.5 py-2 font-mono text-center tabular-nums text-body">${fmt(r.pastClicks)}</td>
+          <td dir="ltr" class="px-2.5 py-2 font-mono font-bold text-center tabular-nums ${r.diffViews > 0 ? 'text-emerald-600' : r.diffViews < 0 ? 'text-rose-600' : 'text-muted'}">${r.diffViews > 0 ? '+' : ''}${fmt(r.diffViews)}</td>
+          <td dir="ltr" class="px-2.5 py-2 font-mono font-bold text-center tabular-nums ${r.diffClicks > 0 ? 'text-amberFlame' : r.diffClicks < 0 ? 'text-rose-600' : 'text-muted'}">${r.diffClicks > 0 ? '+' : ''}${fmt(r.diffClicks)}</td>
+        ` : '';
+        return `
+          <tr class="hover:bg-soft/60 transition">
+            <td class="px-2.5 py-2 text-center text-xs font-mono text-muted tabular-nums">${i + 1}</td>
+            <td class="px-2.5 py-2">
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" dir="ltr" class="inline-flex items-center gap-1.5 font-display font-bold text-navyDeep hover:text-amberFlame transition">
+                <span>${r.shortCode}</span>
+                <i class="fa-solid fa-up-right-from-square text-[10px] opacity-60"></i>
+              </a>
+            </td>
+            <td dir="ltr" class="px-2.5 py-2 font-display font-extrabold text-amberFlame text-center tabular-nums">${fmt(r.nowViews)}</td>
+            <td dir="ltr" class="px-2.5 py-2 font-display font-bold text-emerald-700 text-center tabular-nums">${fmt(r.nowClicks)}</td>
+            ${cmpCells}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // نافذة تقرير الفروقات (تحديث تلقائي)
+    function renderReportModal() {
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+      if (!snap) return;
+      const all = getAllTemplateCodes();
+      const visitsInc = Math.max(0, currentVisits - (Number(snap.visits) || 0));
+      const changed = all.map((t) => {
+        const nowV = getViewsFor(t.fullCode);
+        const pastV = Number(snap.views?.[safeKey(t.fullCode)] ?? snap.views?.[t.fullCode] ?? 0) || 0;
+        const nowC = getClicksFor(t.fullCode);
+        const pastC = Number(snap.clicks?.[safeKey(t.fullCode)] ?? snap.clicks?.[t.fullCode] ?? 0) || 0;
+        return { shortCode: t.shortCode, incV: nowV - pastV, nowV, incC: nowC - pastC, nowC };
+      }).filter((x) => x.incV > 0 || x.incC > 0);
+
+      lastReportData = { snap, visitsInc, changed };
+      reportSubtitle.textContent = `مقارنة الحالي باللقطة: "${snap.label}" (${formatDateTimeArabic(snap.createdAt || Date.now())})`;
+
+      reportBody.innerHTML = `
+        <div class="p-3 rounded-xl bg-tintB/60 border border-tintBb font-bold text-navyDeep flex items-center justify-between">
+          <span>زيارات المنصة:</span>
+          <span dir="ltr" class="px-2.5 py-0.5 rounded-full bg-amberFlame text-white font-extrabold tabular-nums">+${fmt(visitsInc)} (الحالي: ${fmt(currentVisits)})</span>
+        </div>
+        ${changed.length ? `
+          <table class="w-full text-right border border-line rounded-xl overflow-hidden">
+            <thead class="bg-soft">
+              <tr>
+                <th class="px-3 py-2">القالب</th>
+                <th class="px-3 py-2 text-center">زيادة المشاهدات</th>
+                <th class="px-3 py-2 text-center">زيادة الطلبات</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              ${changed.map((r) => `
+                <tr>
+                  <td dir="ltr" class="px-3 py-2 font-mono font-bold">${r.shortCode}</td>
+                  <td dir="ltr" class="px-3 py-2 text-center text-emerald-700 font-bold">${r.incV > 0 ? '+' + fmt(r.incV) : '—'}</td>
+                  <td dir="ltr" class="px-3 py-2 text-center text-amberFlame font-bold">${r.incC > 0 ? '+' + fmt(r.incC) : '—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : `<p class="text-muted text-center py-6">لا توجد زيادة في مشاهدات القوالب أو الطلبات منذ هذه اللقطة.</p>`}
+      `;
+    }
+
+    function openReportModal() {
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+      if (!snap) return;
+      renderReportModal();
+      reportModal.classList.remove('hidden');
+      reportModal.classList.add('flex');
+      if (!reportPushedState) {
+        history.pushState({ statsReportOpen: 1 }, '');
+        reportPushedState = true;
+      }
+    }
+
+    function closeReportModal(fromPopState = false) {
+      if (reportModal.classList.contains('hidden')) return;
+      reportModal.classList.add('hidden');
+      reportModal.classList.remove('flex');
+      if (reportPushedState && !fromPopState) {
+        reportPushedState = false;
+        if (history.state && history.state.statsReportOpen) history.back();
+      } else {
+        reportPushedState = false;
+      }
+    }
+
+    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) closeReportModal(false); });
+    document.getElementById('close-report-btn').addEventListener('click', () => closeReportModal(false));
+    document.getElementById('refresh-report-btn').addEventListener('click', renderReportModal);
+    window.addEventListener('popstate', () => { if (reportPushedState) closeReportModal(true); });
+
+    // تصدير Excel للجدول الكامل (صفوف وأعمدة بدون دمج، ألوان للعناوين والأرقام)
+    document.getElementById('export-excel-btn').addEventListener('click', () => {
+      const snap = activeSnapshotId ? snapshots[activeSnapshotId] : null;
+      const rows = getRows();
+      const headers = snap
+        ? ['#', 'القالب', 'المشاهدات الآن', 'الطلبات الآن', 'المشاهدات سابقًا', 'الطلبات سابقًا', 'فارق المشاهدات', 'فارق الطلبات']
+        : ['#', 'القالب', 'المشاهدات الآن', 'الطلبات الآن'];
+
+      const bodyRows = rows.map((r, i) => {
+        const viewColor = r.nowViews > 0 ? '#c2410c' : '#334155';
+        const clickColor = r.nowClicks > 0 ? '#15803d' : '#334155';
+        let cells = `
+          <td style="text-align:center;color:#475569;">${i + 1}</td>
+          <td style="font-weight:bold;color:#022859;">${r.shortCode}</td>
+          <td style="text-align:center;font-weight:bold;color:${viewColor};">${r.nowViews}</td>
+          <td style="text-align:center;font-weight:bold;color:${clickColor};">${r.nowClicks}</td>
+        `;
+        if (snap) {
+          const dvColor = r.diffViews > 0 ? '#15803d' : r.diffViews < 0 ? '#be123c' : '#475569';
+          const dcColor = r.diffClicks > 0 ? '#c2410c' : r.diffClicks < 0 ? '#be123c' : '#475569';
+          cells += `
+            <td style="text-align:center;color:#334155;">${r.pastViews}</td>
+            <td style="text-align:center;color:#334155;">${r.pastClicks}</td>
+            <td style="text-align:center;font-weight:bold;color:${dvColor};">${r.diffViews > 0 ? '+' + r.diffViews : r.diffViews}</td>
+            <td style="text-align:center;font-weight:bold;color:${dcColor};">${r.diffClicks > 0 ? '+' + r.diffClicks : r.diffClicks}</td>
+          `;
+        }
+        return `<tr>${cells}</tr>`;
+      }).join('');
+
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head><body>
+          <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;font-family:'IBM Plex Sans Arabic',Arial;">
+            <thead>
+              <tr>${headers.map((h) => `<th style="background:#022859;color:#ffffff;font-weight:bold;text-align:center;">${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </body></html>`;
+      const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `prezfect-stats-${new Date().toISOString().slice(0,10)}.xls`;
+      a.click();
+    });
+
+    // تصدير Excel لتقرير الفروقات مع اسم اللقطة ونفس التقسيمة
+    document.getElementById('export-report-excel-btn').addEventListener('click', () => {
+      if (!lastReportData) return;
+      const { snap, visitsInc, changed } = lastReportData;
+      const snapTitle = `${snap.label || 'لقطة'} (${formatDateOnly(snap.createdAt || Date.now())})`;
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head><body>
+          <p style="font-family:'IBM Plex Sans Arabic',Arial;font-weight:bold;color:#022859;">إحصاء مقارن لمنصة Prezfect بين الوضع الحالي ولقطة "${snapTitle}"</p>
+          <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;font-family:'IBM Plex Sans Arabic',Arial;">
+            <thead>
+              <tr>
+                <th style="background:#022859;color:#ffffff;text-align:right;">البند</th>
+                <th style="background:#f25c05;color:#ffffff;text-align:center;">مقدار الزيادة</th>
+                <th style="background:#0b5ed7;color:#ffffff;text-align:center;">الإجمالي الحالي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:bold;color:#022859;">زيارات المنصة</td>
+                <td style="text-align:center;font-weight:bold;color:#c2410c;">${visitsInc}</td>
+                <td style="text-align:center;font-weight:bold;color:#0b5ed7;">${currentVisits}</td>
+              </tr>
+              ${changed.map((r) => `
+                <tr>
+                  <td style="font-weight:bold;color:#022859;">${r.shortCode}</td>
+                  <td style="text-align:center;color:#15803d;font-weight:bold;">مشاهدات: +${r.incV} | طلبات: +${r.incC}</td>
+                  <td style="text-align:center;color:#334155;">مشاهدات: ${r.nowV} | طلبات: ${r.nowC}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </body></html>`;
+      const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `prezfect-report-${snap.id}.xls`;
+      a.click();
+    });
+
+    // الأحداث
+    snapshotSelect.addEventListener('change', () => {
+      activeSnapshotId = snapshotSelect.value || null;
+      renderSnapshotDropdown();
+      render();
+      if (!reportModal.classList.contains('hidden')) renderReportModal();
+    });
+    saveSnapshotBtn.addEventListener('click', createSnapshot);
+    editSnapshotBtn.addEventListener('click', editSelectedSnapshot);
+    deleteSnapshotBtn.addEventListener('click', deleteSelectedSnapshot);
+    openReportBtn.addEventListener('click', openReportModal);
+    resetLiveBtn.addEventListener('click', () => { activeSnapshotId = null; renderSnapshotDropdown(); render(); closeReportModal(false); });
+    searchInput.addEventListener('input', render);
+    sortSelect.addEventListener('change', render);
+
+    function afterLiveUpdate() {
+      statusEl.textContent = 'متصل مباشر';
+      lastUpdatedEl.textContent = new Date().toLocaleTimeString('ar-EG');
+      render();
+      if (!reportModal.classList.contains('hidden')) renderReportModal();
+    }
+
+    // قراءة مباشرة من Firebase (بدون زيادة العدادات)
+    renderSnapshotDropdown();
+    onValue(ref(db, 'gallery_visits'), (s) => { currentVisits = s.exists() ? (Number(s.val()) || 0) : 0; afterLiveUpdate(); }, () => { statusEl.textContent = 'تعذر الاتصال'; });
+    onValue(ref(db, 'template_views'), (s) => { viewsMap = s.exists() ? (s.val() || {}) : {}; afterLiveUpdate(); });
+    onValue(ref(db, 'whatsapp_clicks'), (s) => { clicksMap = s.exists() ? (s.val() || {}) : {}; afterLiveUpdate(); }, () => {});
+    get(ref(db, 'stats_snapshots')).then((s) => {
+      if (s.exists()) { snapshots = { ...snapshots, ...(s.val() || {}) }; persistSnapshotsLocal(); renderSnapshotDropdown(); render(); }
+    }).catch(() => {});
+
+    document.getElementById('refresh-btn').addEventListener('click', async () => {
+      const [v, t, c] = await Promise.all([get(ref(db, 'gallery_visits')), get(ref(db, 'template_views')), get(ref(db, 'whatsapp_clicks')).catch(() => null)]);
+      if (v.exists()) currentVisits = Number(v.val()) || 0;
+      if (t.exists()) viewsMap = t.val() || {};
+      if (c && c.exists()) clicksMap = c.val() || {};
+      afterLiveUpdate();
+    });
+  </script>
+</body>
+</html>
